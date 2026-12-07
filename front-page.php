@@ -12,25 +12,42 @@
             </div>
 
             <div class="hero-image">
-                <img src="images/hero/gamingsetup.jpg" alt="Gaming setup med dator och RGB-belysning">
+                <img src="<?php echo get_template_directory_uri() ?>/images/hero/gamingsetup.jpg" alt="Gaming setup med dator och RGB-belysning">
             </div>
         </section>
         <section class="news-section">
-            <h2>Senaste nytt inom gaming</h2>
-            <p>Håll dig uppdaterad om de senaste spelsläppen och nyheterna från spelvärlden.</p>
+            <?php
+             if(have_posts()) {
+                while(have_posts()) {
+                    the_post();
+                    ?>
+                    <h2>
+                        <?php the_title(); ?>
+                    </h2>
+                    <p> 
+                        <?php the_content(); ?> 
+                    </p>
+                    <?php 
+
+                }
+             }
+
+
+            ?>
+
             <div class="news-container">
 
                 <article class="news-card">
                     <div class="news-images">
-                        <img src="images/games/GTA-VI.jpg" alt="Grand Theft Auto VI">
-                        <img src="images/games/zelda.avif" alt="Zelda-Ocarina of time">
+                        <img src="<?php echo get_template_directory_uri() ?>/images/games/GTA-VI.jpg" alt="Grand Theft Auto VI">
+                        <img src="<?php echo get_template_directory_uri() ?>/images/games/zelda.avif" alt="Zelda-Ocarina of time">
                     </div>
                     <h3>Spännande spelsläpp väntar!</h3>
                     <p>Upptäck kommande spel och äventyr som snart landar i butik.</p>
                 </article>
 
                 <article class="news-card">
-                    <img src="images/news/news2.png" alt="Spelkontroll och gaming">
+                    <img src="<?php echo get_template_directory_uri() ?>/images/news/news2.png" alt="Spelkontroll och gaming">
                     <h3>Det senaste inom gaming</h3>
                     <p>Läs om de senaste trenderna och händelserna i spelvärlden.</p>
                 </article>

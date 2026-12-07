@@ -4,23 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAMEZONE | Din spelbutik online</title>
+    <title><?php wp_get_document_title(); ?></title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="<?php echo get_template_directory_uri() ?>/css/style.css">
+    <link rel="icon" type="image/png" href="<?php echo get_template_directory_uri() ?>/images/favicon.png">
     <?php wp_head(); ?>
 </head>
 
 <body>
     <header>
-        <a href="index.html"><img src="images/Logo.png" alt="GAMEZONE" class="logo"></a>
+        <a href=""><img src="<?php echo get_template_directory_uri() ?>/images/Logo.png" alt="GAMEZONE" class="logo"></a>
         <nav class="main-nav">
-            <ul>
-                <li><a href="index.html" class="active">Startsida</a></li>
-                <li><a href="spel.html">Spel</a></li>
-                <li><a href="nyheter.html">Nyheter</a></li>
-                <li><a href="om-oss.html">Om företaget</a></li>
-                <li><a href="AI-redovisning.html">AI-redovisning</a></li>
-            </ul>
+          <?php wp_nav_menu(["theme_locations" => "main-menu"]); ?>
         </nav>
     </header>
