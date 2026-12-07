@@ -10,3 +10,11 @@ function register_my_menus() {
         )
     );
 }
+
+// Aktivera dynamisk header bild
+add_theme_support("custom-header", [
+    "width" => 460,
+    "height" => 480,
+    "flex-width" => true,
+    "flex-height" => true
+]);

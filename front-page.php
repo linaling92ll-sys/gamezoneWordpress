@@ -12,7 +12,13 @@
             </div>
 
             <div class="hero-image">
-                <img src="<?php echo get_template_directory_uri() ?>/images/hero/gamingsetup.jpg" alt="Gaming setup med dator och RGB-belysning">
+                <?php  
+                    if(get_header_image()) {
+                        ?>
+                        <img src="<?php echo get_header_image(); ?>" alt="<?php echo get_bloginfo("name"); ?>">
+                        <?php 
+                    };
+                ?>
             </div>
         </section>
         <section class="news-section">
@@ -35,25 +41,44 @@
 
             ?>
 
-            <div class="news-container">
+<div class="news-container">
 
-                <article class="news-card">
-                    <div class="news-images">
-                        <img src="<?php echo get_template_directory_uri() ?>/images/games/GTA-VI.jpg" alt="Grand Theft Auto VI">
-                        <img src="<?php echo get_template_directory_uri() ?>/images/games/zelda.avif" alt="Zelda-Ocarina of time">
-                    </div>
-                    <h3>Spännande spelsläpp väntar!</h3>
-                    <p>Upptäck kommande spel och äventyr som snart landar i butik.</p>
-                </article>
+    <?php
+    $args = array(
+        "post_type" => "post",
+        "posts_per_page" => 2
+    );
 
-                <article class="news-card">
-                    <img src="<?php echo get_template_directory_uri() ?>/images/news/news2.png" alt="Spelkontroll och gaming">
-                    <h3>Det senaste inom gaming</h3>
-                    <p>Läs om de senaste trenderna och händelserna i spelvärlden.</p>
-                </article>
+    $news = new WP_Query($args);
+
+    if ($news->have_posts()) {
+        while ($news->have_posts()) {
+            $news->the_post();
+            ?>
+
+            <article class="news-card">
+
+                <h3><?php the_title(); ?></h3>
+
+                <div class="news-images">
+                    <?php the_content(); ?>
+                </div>
+
+                <p><?php the_excerpt(); ?></p>
+
+            </article>
+
+            <?php
+        }
+        wp_reset_postdata();
+    }
+    ?>
+
+</div>
+
+<a href="<?php echo get_permalink(get_option('page_for_posts')); ?>" class="button">Alla nyheter</a>
+
                 
-            </div>
-            <a href="nyheter.html" class="button">Alla nyheter</a>
 
         </section>
         <section class="about-section">

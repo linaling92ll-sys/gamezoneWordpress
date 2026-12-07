@@ -59,14 +59,12 @@ header {
     text-decoration: none;
 }
 
-.main-nav a:hover,
-.main-nav a.active {
-    color: #8B5CF6
+.main-nav a:hover {
+    color: #8B5CF6;
 }
 
-.main-nav a.active {
-    border-bottom: 2px solid #8B5CF6;
-    padding-bottom: 5px;
+.main-nav a[aria-current="page"] {
+    color: #00E5A8;
 }
 
 .hero {
@@ -149,7 +147,7 @@ section {
     background-color: #191C2B;
     border-radius: 12px;
     overflow: hidden;
-    padding-bottom: 25px;
+    padding-bottom: 10px;
     display: flex;
     flex-direction: column;
 }
@@ -163,13 +161,13 @@ section {
 }
 
 .news-card h3 {
-    margin-top: 20px;
-    padding: 0 20px;
-    margin-bottom: 12px;
+    margin-top: 5px;
+    padding: 0 15px;
+    margin-bottom: 8px;
 }
 
 .news-card p {
-    padding: 0 20px;
+    padding: 0 15px;
     line-height: 1.7;
 }
 
@@ -178,8 +176,8 @@ section {
     flex-direction: row;
     gap: 10px;
     align-items: center;
-    padding: 10px;
-    margin-bottom: 15px;
+    padding: 5px 10px;
+    margin-bottom: 5px;
 }
 
 .news-images img {
@@ -187,6 +185,25 @@ section {
     height: 350px;
     object-fit: contain;
     flex: 0 0 calc(50% - 5px);
+}
+
+.news-card .news-images {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.news-card .news-images figure.wp-block-image {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.news-card .news-images figure.wp-block-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
 }
 
 .news-section>.button {
