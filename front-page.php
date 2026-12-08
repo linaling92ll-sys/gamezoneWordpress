@@ -22,24 +22,7 @@
             </div>
         </section>
         <section class="news-section">
-            <?php
-             if(have_posts()) {
-                while(have_posts()) {
-                    the_post();
-                    ?>
-                    <h2>
-                        <?php the_title(); ?>
-                    </h2>
-                    <p> 
-                        <?php the_content(); ?> 
-                    </p>
-                    <?php 
-
-                }
-             }
-
-
-            ?>
+            <h2>Senaste Nytt</h2>
 
 <div class="news-container">
 
@@ -58,15 +41,24 @@
 
             <article class="news-card">
 
-                <h3><?php the_title(); ?></h3>
+    <div class="news-images">
+        <?php
+        if (has_post_thumbnail()) {
+            the_post_thumbnail("large");
+        }
+        ?>
+    </div>
 
-                <div class="news-images">
-                    <?php the_content(); ?>
-                </div>
+    <div class="news-content">
 
-                <p><?php the_excerpt(); ?></p>
+        <h3><?php the_title(); ?></h3>
 
-            </article>
+        <?php the_excerpt(); ?>
+
+
+    </div>
+
+</article>
 
             <?php
         }

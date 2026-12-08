@@ -143,67 +143,41 @@ section {
     align-items: stretch;
 }
 
+.news-images {
+    width: 100%;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.news-images img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
 .news-card {
     background-color: #191C2B;
     border-radius: 12px;
     overflow: hidden;
-    padding-bottom: 10px;
     display: flex;
     flex-direction: column;
-}
-
-.news-card>img {
-    width: 100%;
-    height: 240px;
-    object-fit: contain;
-    background-color: #191C2B;
-    padding: 10px;
+    padding-bottom: 20px;
 }
 
 .news-card h3 {
-    margin-top: 5px;
-    padding: 0 15px;
-    margin-bottom: 8px;
+    padding: 0 20px;
+    margin-bottom: 10px;
 }
 
 .news-card p {
-    padding: 0 15px;
+    padding: 0 20px;
     line-height: 1.7;
 }
 
-.news-images {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    align-items: center;
-    padding: 5px 10px;
-    margin-bottom: 5px;
-}
-
-.news-images img {
-    width: calc(50% - 5px);
-    height: 350px;
-    object-fit: contain;
-    flex: 0 0 calc(50% - 5px);
-}
-
-.news-card .news-images {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-}
-
-.news-card .news-images figure.wp-block-image {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-}
-
-.news-card .news-images figure.wp-block-image img {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
+.news-card .button {
+    align-self: flex-start;
+    margin: 0 20px;
 }
 
 .news-section>.button {
@@ -509,7 +483,7 @@ footer p {
         gap: 30px;
     }
 
-    .hero-content h2 {
+    .hero-content h1 {
         font-size: 36px;
     }
 
@@ -590,10 +564,6 @@ footer p {
 
     .news-images img {
         height: 180px;
-    }
-
-    .news-card>img {
-        height: 200px;
     }
 
     .about-section {
