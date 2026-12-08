@@ -13,64 +13,54 @@
 
     <div class="game-container">
 
-        <article class="game-card">
-            <img src="<?php echo get_template_directory_uri() ?>/images/games/Cyberpunk2077.png" alt="Cyberpunk 2077">
+         <?php
+    $args = array(
+        "post_type" => "game",
+        "posts_per_page" => -1,
+        "orderby" => "title",
+        "order" => "ASC"
+    );
 
-            <div class="game-info">
-                <h3>Cyberpunk 2077</h3>
-                <p>
-                    Kliv in i Night City – en enorm framtidsstad fylld av teknik,
-                    faror och möjligheter. Skapa din egen karaktär, utforska den
-                    öppna världen och kämpa för att bli någon.
-                </p>
-                <p class="price">299 kr</p>
-            </div>
-        </article>
+    $games = new WP_Query($args);
 
-        <article class="game-card">
-            <img src="<?php echo get_template_directory_uri() ?>/images/games/GTA-VI.jpg" alt="GTA VI">
+    if ($games->have_posts()) {
+        while ($games->have_posts()) {
+            $games->the_post();
 
-            <div class="game-info">
-                <h3>GTA VI</h3>
-                <p>
-                    Följ med till soliga Vice City i ett actionfyllt äventyr fyllt
-                    av kriminalitet, spänning och oväntade händelser.
-                    Spela som Jason och Lucia och utforska den enorma världen
-                    Leonida, där varje beslut kan få konsekvenser.
-                </p>
-                <p class="price">899 kr</p>
-            </div>
-        </article>
+            $price = get_post_meta(get_the_ID(), "_game_price", true);
+            ?>
 
-        <article class="game-card">
-            <img src="<?php echo get_template_directory_uri() ?>/images/games/red-dead-redemption.webp" alt="Red Dead Redemption 2">
+            <article class="game-card">
 
-            <div class="game-info">
-                <h3>Red Dead Redemption 2</h3>
-                <p>
-                    Res tillbaka till vilda västern och följ Arthur Morgan och
-                    Van der Linde-gänget. Upplev en storslagen berättelse om
-                    lojalitet, överlevnad och frihet i en levande och detaljrik värld.
-                </p>
-                <p class="price">499 kr</p>
-            </div>
-        </article>
+                <?php if (has_post_thumbnail()) : ?>
+                    <?php the_post_thumbnail("large"); ?>
+                <?php endif; ?>
 
-        <article class="game-card">
-            <img src="<?php echo get_template_directory_uri() ?>/images/games/super-mario-odyssey.png" alt="Super Mario Odyssey">
+                <div class="game-info">
 
-            <div class="game-info">
-                <h3>Super Mario Odyssey</h3>
-                <p>
-                    Följ med Mario på ett färgstarkt äventyr genom fantastiska
-                    världar. Med hjälp av sin vän Cappy kan Mario ta kontroll
-                    över olika föremål och fiender för att lösa problem,
-                    besegra motståndare och rädda prinsessan Peach.
-                </p>
-                <p class="price">599 kr</p>
-            </div>
-        </article>
+                    <h3><?php the_title(); ?></h3>
 
+                    <p><?php the_content(); ?></p>
+
+                    <?php if ($price !== "") : ?>
+                        <p class="price">
+                            <?php echo esc_html($price); ?> kr
+                        </p>
+                    <?php endif; ?>
+
+                </div>
+
+            </article>
+
+            <?php
+        }
+
+        wp_reset_postdata();
+
+    } else {
+        echo "<p>Det finns inga spel att visa ännu.</p>";
+    }
+    ?>
     </div>
 </section>
     </main>

@@ -13,7 +13,7 @@
 
 <body>
     <header>
-        <a href="<?php home_url(); ?>"><img src="<?php echo get_template_directory_uri() ?>/images/Logo.png" alt="GAMEZONE" class="logo"></a>
+        <a href="<?php echo home_url(); ?>"><img src="<?php echo get_template_directory_uri() ?>/images/Logo.png" alt="GAMEZONE" class="logo"></a>
         <nav class="main-nav">
           <?php wp_nav_menu(["theme_location" => "main-menu"]); ?>
         </nav>

@@ -8,7 +8,7 @@
                 <h1>Levla upp<br>ditt spelande!</h1>
                 <p>Upptäck de senaste spelen och hitta ditt nästa äventyr på GAMEZONE.</p>
 
-                <a href="spel.html" class="button">Utforska spel</a>
+                <a href="<?php echo home_url('/spel/'); ?>" class="button">Utforska spel</a>
             </div>
 
             <div class="hero-image">
@@ -76,8 +76,7 @@
 
 </div>
 
-<a href="<?php echo get_permalink(get_option('page_for_posts')); ?>" class="button">Alla nyheter</a>
-
+<a href="<?php echo home_url('/nyheter/'); ?>" class="button">Alla nyheter</a>
                 
 
         </section>
@@ -89,7 +88,7 @@
                 Hos oss finns något för alla typer av gamers!
             </p>
 
-            <a href="om-oss.html" class="button">Läs mer om oss</a>
+            <a href="<?php echo home_url('/om-foretaget/') ?>" class="button">Läs mer om oss</a>
         </section>
     </main>
 
