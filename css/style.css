@@ -497,6 +497,41 @@ footer p {
     line-height: 1.7;
 }
 
+.page-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.page-main {
+    min-width: 0;
+}
+
+.sidebar {
+    background-color: #191C2B;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.sidebar h2 {
+    color: #8B5CF6;
+}
+
+.sidebar-news {
+    padding: 12px 0;
+    border-bottom: 1px solid #383B50;
+}
+
+.sidebar-news a {
+    color: #C5C6D0;
+    text-decoration: none;
+}
+
+.sidebar-news a:hover {
+    color: #00E5A8;
+}
+
 @media (max-width: 900px) {
     main {
         width: 92%;
@@ -612,4 +647,8 @@ footer p {
         padding: 25px;
         width: 100%;
     }
+
+    .page-layout {
+    grid-template-columns: 1fr;
+}
 }
