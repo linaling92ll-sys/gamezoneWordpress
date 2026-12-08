@@ -1,30 +1,9 @@
 <aside class="sidebar">
 
-    <h2>Senaste nytt</h2>
+    <?php if (is_active_sidebar("sidebar-1")) : ?>
 
-    <?php
-    $args = array(
-        "post_type" => "post",
-        "posts_per_page" => 3
-    );
+        <?php dynamic_sidebar("sidebar-1"); ?>
 
-    $news = new WP_Query($args);
-
-    if ($news->have_posts()) :
-        while ($news->have_posts()) :
-            $news->the_post();
-    ?>
-
-        <div class="sidebar-news">
-            <a href="<?php the_permalink(); ?>">
-                <?php the_title(); ?>
-            </a>
-        </div>
-
-    <?php
-        endwhile;
-        wp_reset_postdata();
-    endif;
-    ?>
+    <?php endif; ?>
 
 </aside>

@@ -90,3 +90,20 @@ add_action("save_post_game", "save_game_price");
 
 // Aktivera stöd för utvalda bilder
 add_theme_support("post-thumbnails");
+
+// Registrera widgetområde
+function gamezone_widgets_init() {
+
+    register_sidebar(array(
+        "name" => "Sidopanel",
+        "id" => "sidebar-1",
+        "description" => "Widgetområde för GAMEZONE.",
+        "before_widget" => '<div class="widget">',
+        "after_widget" => '</div>',
+        "before_title" => '<h3>',
+        "after_title" => '</h3>'
+    ));
+
+}
+
+add_action("widgets_init", "gamezone_widgets_init");

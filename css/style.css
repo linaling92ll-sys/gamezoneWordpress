@@ -518,18 +518,29 @@ footer p {
     color: #8B5CF6;
 }
 
-.sidebar-news {
-    padding: 12px 0;
-    border-bottom: 1px solid #383B50;
+.sidebar .widget {
+    color: #FFFFFF;
 }
 
-.sidebar-news a {
-    color: #C5C6D0;
+.sidebar .widget h3 {
+    color: #8B5CF6;
+}
+
+.sidebar .widget a {
+    color: #FFFFFF;
     text-decoration: none;
 }
 
-.sidebar-news a:hover {
+.sidebar .widget a:hover {
     color: #00E5A8;
+}
+
+.sidebar .wp-block-latest-posts a {
+    color: #FFFFFF !important;
+}
+
+.sidebar .wp-block-heading {
+    color: #8B5CF6 !important;
 }
 
 @media (max-width: 900px) {

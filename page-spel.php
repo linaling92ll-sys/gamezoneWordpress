@@ -1,12 +1,15 @@
 <?php get_header(); ?>
     <main>
-        <section class="games-intro">
-            <h2>Hitta ditt nästa äventyr</h2>
-            <p>
-                Utforska vårt stora utbud av spel. Oavsett om du gillar äventyr, sport, action eller strategi
-                så finns det något för alla.
-            </p>
-        </section>
+       <section class="games-intro">
+    <?php
+    if (have_posts()) :
+        while (have_posts()) :
+            the_post();
+            the_content();
+        endwhile;
+    endif;
+    ?>
+</section>
 
        <section class="games-section">
     <h2>Våra spel</h2>
@@ -40,7 +43,9 @@
 
                     <h3><?php the_title(); ?></h3>
 
-                    <p><?php the_content(); ?></p>
+                    <div class="game-description">
+                        <?php the_content(); ?>
+                    </div>
 
                     <?php if ($price !== "") : ?>
                         <p class="price">
