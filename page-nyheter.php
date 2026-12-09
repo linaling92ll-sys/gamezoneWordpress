@@ -1,89 +1,119 @@
 <?php get_header(); ?>
-    <main>
-        <section class="news-intro">
-            <h1>Senaste nytt inom gaming</h1>
 
-            <p>
-                Välkommen till GAMEZONE:s nyhetssida!
-                Här kan du läsa om de senaste produkterna,
-                tekniken och nyheterna från spelvärlden.
-            </p>
-        </section>
+<main>
 
-        <section class="news-section">
+    <section class="news-intro">
+        <h1>Senaste nytt inom gaming</h1>
 
-            <h2>Gamingnyheter</h2>
+        <p>
+            Välkommen till GAMEZONE:s nyhetssida!
+            Här kan du läsa om de senaste produkterna,
+            tekniken och nyheterna från spelvärlden.
+        </p>
+    </section>
 
-            <div class="news-container">
+    <section class="news-section">
 
-                <?php
-    $args = array(
-        "post_type" => "post",
-        "posts_per_page" => -1,
-        "orderby" => "date",
-        "order" => "DESC"
-    );
+        <h2>Gamingnyheter</h2>
 
-    $news = new WP_Query($args);
+        <div class="news-container">
 
-    if ($news->have_posts()) :
-        while ($news->have_posts()) :
-            $news->the_post();
-    ?>
+            <?php
+            $args = array(
+                "post_type" => "post",
+                "posts_per_page" => -1,
+                "orderby" => "date",
+                "order" => "DESC"
+            );
 
-        <article class="news-card">
+            $news = new WP_Query($args);
 
-            <div class="news-images">
-                <?php
-                if (has_post_thumbnail()) {
-                    the_post_thumbnail("large");
-                }
-                ?>
-            </div>
+            $news_images = array(
+                "Nintendo Switch 2" => "news1.avif",
+                "PCIe 5.0" => "news2.png",
+                "Ocarina of Time" => "ocarinaoftime.webp",
+                "gamingutrustning" => "25515185-tecknad-serie-gaming-tillbehor-professionell-gamer-redskap-och-utrustning-overvaka-horlurar-tangentbord-vr-headset-gaming-kringutrustning-vektor-uppsattning-vector.jpg",
+                "GTA VI" => "GTA-VI.jpg"
+            );
 
-            <div class="news-content">
+            $image_folder = get_template_directory_uri() . "/images/news/";
 
-                <p class="news-date">
-                    <?php echo get_the_date(); ?>
-                </p>
+            if ($news->have_posts()) :
 
-                <h3><?php the_title(); ?></h3>
+                while ($news->have_posts()) :
+                    $news->the_post();
 
-                    <?php the_excerpt(); ?>
+                    $title = get_the_title();
+                    $image = "";
 
-                <a href="<?php the_permalink(); ?>" class="button">Läs mer</a>
+                    foreach ($news_images as $news_name => $image_name) {
+                        if (stripos($title, $news_name) !== false) {
+                            $image = $image_folder . $image_name;
+                            break;
+                        }
+                    }
+            ?>
 
-            </div>
+                <article class="news-card">
 
-        </article>
+                    <div class="news-images">
 
-    <?php
-        endwhile;
-        wp_reset_postdata();
-    else :
-    ?>
+                        <?php if ($image) : ?>
+                            <img src="<?php echo esc_url($image); ?>"
+                                 alt="<?php echo esc_attr($title); ?>">
+                        <?php endif; ?>
 
-        <p>Det finns inga nyheter publicerade ännu.</p>
+                    </div>
 
-    <?php endif; ?>
+                    <div class="news-content">
 
-            </div>
+                        <p class="news-date">
+                            <?php echo get_the_date(); ?>
+                        </p>
 
-        </section>
+                        <h3><?php the_title(); ?></h3>
 
-        <section class="news-ending">
+                        <?php the_excerpt(); ?>
 
-            <h2>Håll dig uppdaterad!</h2>
+                        <a href="<?php the_permalink(); ?>" class="button">
+                            Läs mer
+                        </a>
 
-            <p>
-                Hos GAMEZONE brinner vi för gaming och den senaste
-                tekniken. Besök oss igen för fler nyheter och
-                spännande uppdateringar från spelvärlden.
-            </p>
+                    </div>
 
-            <a href="<?php echo home_url('/spel/'); ?>" class="button">Utforska våra spel</a>
+                </article>
+                
+            <?php
+                endwhile;
+                wp_reset_postdata();
 
-        </section>
+            else :
+            ?>
 
-    </main>
-    <?php get_footer(); ?>
+                <p>Det finns inga nyheter publicerade ännu.</p>
+
+            <?php endif; ?>
+
+        </div>
+
+    </section>
+
+    <section class="news-ending">
+
+        <h2>Håll dig uppdaterad!</h2>
+
+        <p>
+            Hos GAMEZONE brinner vi för gaming och den senaste
+            tekniken. Besök oss igen för fler nyheter och
+            spännande uppdateringar från spelvärlden.
+        </p>
+
+        <a href="<?php echo home_url('/spel/'); ?>" class="button">
+            Utforska våra spel
+        </a>
+
+    </section>
+
+</main>
+
+<?php get_footer(); ?>
