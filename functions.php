@@ -40,8 +40,8 @@ function register_games_post_type() {
         "public" => true,
         "menu_icon" => "dashicons-games",
         "supports" => array("title", "editor", "thumbnail", "excerpt"),
-        "has_archive" => true,
-        "rewrite" => array("slug" => "spel")
+        "has_archive" => false,
+        "rewrite" => array("slug" => "game")
     );
 
     register_post_type("game", $args);
