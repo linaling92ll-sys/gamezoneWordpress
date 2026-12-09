@@ -108,7 +108,7 @@
             spännande uppdateringar från spelvärlden.
         </p>
 
-        <a href="<?php echo home_url('/spel/'); ?>" class="button">
+        <a href="<?php echo home_url('/index.php/spel/'); ?>" class="button">
             Utforska våra spel
         </a>
 
